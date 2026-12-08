@@ -1,0 +1,7 @@
+// Property cards: the same brass top edge as the dashboard tiles.
+.o_sukoon_property_kanban .o_kanban_record:not(.o_kanban_ghost) {
+    border-top: 3px solid #B4914F;
+    border-radius: 10px;
+
+    .o_sukoon_rate .o_field_widget { color: #7C5E28; }
+}

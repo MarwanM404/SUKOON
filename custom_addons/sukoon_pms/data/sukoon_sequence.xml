@@ -7,4 +7,11 @@
         <field name="padding">4</field>
         <field name="company_id" eval="False"/>
     </record>
+    <record id="seq_sukoon_owner_invoice" model="ir.sequence">
+        <field name="name">Sukoon Owner Invoice</field>
+        <field name="code">sukoon.owner.invoice</field>
+        <field name="prefix">INV/%(year)s/</field>
+        <field name="padding">4</field>
+        <field name="company_id" eval="False"/>
+    </record>
 </odoo>

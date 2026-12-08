@@ -22,4 +22,7 @@
     <menuitem id="menu_sukoon_owner_statement" name="Owner Statement" parent="menu_sukoon_finance"
               action="action_sukoon_owner_statement" sequence="20"
               groups="group_sukoon_manager"/>
+    <menuitem id="menu_sukoon_owner_invoices" name="Owner Invoices" parent="menu_sukoon_finance"
+              action="action_sukoon_owner_invoice" sequence="30"
+              groups="group_sukoon_manager"/>
 </odoo>

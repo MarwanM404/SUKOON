@@ -11,6 +11,11 @@ $o-brand-odoo: #3E2C1C;          // deep walnut brown
 $o-brand-primary: #7C5E28;       // deep brass (white text stays readable)
 $o-action: $o-brand-primary;
 
+// The login page and other public pages take their main colour from the
+// editor's default palette, which uses Odoo's Enterprise purple. Point it at
+// the same brass so the login button and links match.
+$o-enterprise-color: $o-brand-primary;
+
 // Page background behind lists, forms and kanban cards.
 $o-webclient-background-color: #FAF7F1;   // warm paper
 

@@ -34,6 +34,11 @@
                                 class="oe_stat_button" icon="fa-home">
                             <field name="sukoon_property_count" widget="statinfo" string="Properties"/>
                         </button>
+                        <button name="action_view_sukoon_owner_invoices" type="object"
+                                class="oe_stat_button" icon="fa-file-text-o"
+                                groups="sukoon_pms.group_sukoon_manager">
+                            <field name="sukoon_owner_invoice_count" widget="statinfo" string="Invoices"/>
+                        </button>
                     </div>
                     <field name="is_property_owner" invisible="1"/>
                     <div class="oe_title">
@@ -47,6 +52,21 @@
                         </group>
                         <group>
                             <field name="payout_notes" placeholder="Bank transfer, monthly on the 5th..."/>
+                        </group>
+                    </group>
+                    <group string="Invoicing" groups="sukoon_pms.group_sukoon_manager">
+                        <group>
+                            <field name="sukoon_invoice_frequency" placeholder="By hand only"/>
+                            <field name="sukoon_next_invoice_date"
+                                   invisible="not sukoon_invoice_frequency"
+                                   required="sukoon_invoice_frequency"/>
+                        </group>
+                        <group>
+                            <div class="text-muted" colspan="2" invisible="not sukoon_invoice_frequency">
+                                On the next invoice date an invoice is created for the full
+                                month (or quarter) before it: bookings minus commission,
+                                without expenses.
+                            </div>
                         </group>
                     </group>
                     <separator string="Properties"/>

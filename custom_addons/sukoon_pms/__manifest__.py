@@ -15,6 +15,8 @@ short-term rental units on behalf of their owners.
 * Cleaning, maintenance, inspection and restock tasks
 * Expenses per property
 * Monthly owner statements: bookings - commission - expenses = net payout
+* Owner invoices (bookings - commission, no expenses), created automatically
+  each month or quarter per owner, with a printable invoice
 * A dashboard with this week's arrivals, departures, open tasks and
   this month's numbers
 """,
@@ -30,6 +32,8 @@ short-term rental units on behalf of their owners.
         'views/sukoon_reservation_views.xml',
         'views/sukoon_task_views.xml',
         'views/sukoon_expense_views.xml',
+        'report/sukoon_owner_invoice_report.xml',
+        'views/sukoon_owner_invoice_views.xml',
         'wizard/sukoon_owner_statement_views.xml',
         'views/sukoon_dashboard_action.xml',
         'views/sukoon_menus.xml',
@@ -44,6 +48,11 @@ short-term rental units on behalf of their owners.
         ],
         'web.assets_backend': [
             'sukoon_pms/static/src/dashboard/**/*',
+            'sukoon_pms/static/src/scss/property_kanban.scss',
+        ],
+        # Login / sign-up / reset-password pages.
+        'web.assets_frontend': [
+            'sukoon_pms/static/src/scss/login.scss',
         ],
     },
     'license': 'LGPL-3',

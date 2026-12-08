@@ -6,3 +6,5 @@ access_sukoon_task_user,sukoon.task user,model_sukoon_task,group_sukoon_user,1,1
 access_sukoon_expense_user,sukoon.expense user,model_sukoon_expense,group_sukoon_user,1,1,1,0
 access_sukoon_expense_manager,sukoon.expense manager,model_sukoon_expense,group_sukoon_manager,1,1,1,1
 access_sukoon_owner_statement_manager,sukoon.owner.statement manager,model_sukoon_owner_statement,group_sukoon_manager,1,1,1,1
+access_sukoon_owner_invoice_manager,sukoon.owner.invoice manager,model_sukoon_owner_invoice,group_sukoon_manager,1,1,1,1
+access_sukoon_owner_invoice_line_manager,sukoon.owner.invoice.line manager,model_sukoon_owner_invoice_line,group_sukoon_manager,1,1,1,1

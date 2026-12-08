@@ -1,0 +1,144 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_sukoon_owner_invoice_list" model="ir.ui.view">
+        <field name="name">sukoon.owner.invoice.list</field>
+        <field name="model">sukoon.owner.invoice</field>
+        <field name="arch" type="xml">
+            <list string="Owner Invoices"
+                  decoration-muted="state == 'cancelled'"
+                  decoration-info="state == 'draft'">
+                <field name="name"/>
+                <field name="owner_id"/>
+                <field name="invoice_date"/>
+                <field name="date_from" string="From"/>
+                <field name="date_to" string="To"/>
+                <field name="booking_count" string="Bookings" optional="show"/>
+                <field name="currency_id" column_invisible="True"/>
+                <field name="gross" sum="Total" optional="show"/>
+                <field name="commission" sum="Total" optional="show"/>
+                <field name="net_payout" sum="Total"/>
+                <field name="state" widget="badge"
+                       decoration-info="state == 'draft'"
+                       decoration-warning="state == 'sent'"
+                       decoration-success="state == 'paid'"
+                       decoration-muted="state == 'cancelled'"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_sukoon_owner_invoice_form" model="ir.ui.view">
+        <field name="name">sukoon.owner.invoice.form</field>
+        <field name="model">sukoon.owner.invoice</field>
+        <field name="arch" type="xml">
+            <form string="Owner Invoice">
+                <header>
+                    <button name="action_mark_sent" type="object" string="Mark as Sent"
+                            class="btn-primary" invisible="state != 'draft'"/>
+                    <button name="action_mark_paid" type="object" string="Mark as Paid"
+                            class="btn-primary" invisible="state != 'sent'"/>
+                    <button name="action_mark_paid" type="object" string="Mark as Paid"
+                            invisible="state != 'draft'"/>
+                    <button name="%(sukoon_pms.action_report_owner_invoice)d" type="action"
+                            string="Print" invisible="state == 'cancelled'"/>
+                    <button name="action_refresh_lines" type="object" string="Refresh Bookings"
+                            invisible="state != 'draft'"/>
+                    <button name="action_reset_draft" type="object" string="Reset to Draft"
+                            invisible="state not in ('sent', 'cancelled')"/>
+                    <button name="action_cancel" type="object" string="Cancel Invoice"
+                            class="btn-danger" invisible="state not in ('draft', 'sent')"
+                            confirm="Cancel this invoice? Its bookings can then be invoiced again."/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,sent,paid"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <div class="text-muted">Owner Invoice</div>
+                        <h1><field name="name" readonly="1"/></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="owner_id" options="{'no_create': True}"
+                                   readonly="state != 'draft'" placeholder="Choose an owner..."/>
+                            <field name="invoice_date" readonly="state != 'draft'"/>
+                        </group>
+                        <group>
+                            <label for="date_from" string="Period"/>
+                            <div class="o_row">
+                                <field name="date_from" widget="daterange"
+                                       options="{'end_date_field': 'date_to'}"
+                                       readonly="state != 'draft'"/>
+                                <field name="date_to" invisible="1"/>
+                            </div>
+                            <field name="company_id" invisible="1"/>
+                            <field name="currency_id" invisible="1"/>
+                        </group>
+                    </group>
+                    <div class="text-muted mb-2" invisible="state != 'draft'">
+                        Bookings of this owner that check in during the period and are
+                        not cancelled or already on another invoice. Expenses are not
+                        included. Changing the owner or period reloads them on save.
+                    </div>
+                    <field name="line_ids" readonly="1">
+                        <list>
+                            <field name="reservation_id" string="Reference"/>
+                            <field name="guest_name"/>
+                            <field name="property_id"/>
+                            <field name="check_in"/>
+                            <field name="check_out"/>
+                            <field name="nights"/>
+                            <field name="currency_id" column_invisible="True"/>
+                            <field name="total_amount"/>
+                            <field name="commission_pct" string="Comm. %" optional="hide"/>
+                            <field name="commission_amount"/>
+                            <field name="owner_payout"/>
+                        </list>
+                    </field>
+                    <group class="oe_subtotal_footer">
+                        <field name="gross"/>
+                        <field name="commission" string="- Management Commission"/>
+                        <div class="oe_subtotal_footer_separator oe_inline o_td_label">
+                            <label for="net_payout"/>
+                        </div>
+                        <field name="net_payout" nolabel="1" class="oe_subtotal_footer_separator"/>
+                    </group>
+                    <field name="notes" placeholder="Note printed on the invoice, e.g. payment details..."/>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_sukoon_owner_invoice_search" model="ir.ui.view">
+        <field name="name">sukoon.owner.invoice.search</field>
+        <field name="model">sukoon.owner.invoice</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="owner_id"/>
+                <filter name="draft" string="Draft" domain="[('state', '=', 'draft')]"/>
+                <filter name="unpaid" string="Sent, not paid" domain="[('state', '=', 'sent')]"/>
+                <filter name="paid" string="Paid" domain="[('state', '=', 'paid')]"/>
+                <separator/>
+                <filter name="not_cancelled" string="Not cancelled"
+                        domain="[('state', '!=', 'cancelled')]"/>
+                <group>
+                    <filter name="group_owner" string="Owner" context="{'group_by': 'owner_id'}"/>
+                    <filter name="group_state" string="Status" context="{'group_by': 'state'}"/>
+                    <filter name="group_month" string="Invoice Month"
+                            context="{'group_by': 'invoice_date:month'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_sukoon_owner_invoice" model="ir.actions.act_window">
+        <field name="name">Owner Invoices</field>
+        <field name="res_model">sukoon.owner.invoice</field>
+        <field name="view_mode">list,form</field>
+        <field name="context">{'search_default_not_cancelled': 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">No owner invoices yet</p>
+            <p>Set an Invoice Frequency on an owner to have their invoices
+               created automatically, or create one here by hand.</p>
+        </field>
+    </record>
+</odoo>

@@ -1,0 +1,25 @@
+// Sukoon look for the login, sign-up and reset-password pages.
+// Those pages wrap their form in a `.o_database_list` card on a `bg-100` body.
+// The button and link colours come from primary_variables.scss.
+
+$sukoon-paper: #FAF7F1;
+$sukoon-walnut: #3E2C1C;
+$sukoon-brass: #B4914F;
+
+body.bg-100:has(.o_database_list) {
+    background-color: $sukoon-paper !important;
+    // Walnut band across the top, like the app's top bar.
+    border-top: 46px solid $sukoon-walnut;
+}
+
+.o_database_list.card {
+    background-color: #fff !important;
+    border-top: 3px solid $sukoon-brass !important;
+    border-radius: 10px;
+    box-shadow: 0 6px 24px rgba($sukoon-walnut, .10);
+
+    .form-control:focus {
+        border-color: $sukoon-brass;
+        box-shadow: 0 0 0 .2rem rgba($sukoon-brass, .25);
+    }
+}

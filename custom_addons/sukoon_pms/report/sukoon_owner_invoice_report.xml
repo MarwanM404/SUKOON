@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="action_report_owner_invoice" model="ir.actions.report">
+        <field name="name">Owner Invoice</field>
+        <field name="model">sukoon.owner.invoice</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">sukoon_pms.report_owner_invoice</field>
+        <field name="report_file">sukoon_pms.report_owner_invoice</field>
+        <field name="print_report_name">'Owner Invoice - %s - %s' % (object.owner_id.name, object.name)</field>
+        <field name="binding_model_id" ref="model_sukoon_owner_invoice"/>
+        <field name="binding_type">report</field>
+    </record>
+
+    <template id="report_owner_invoice_document">
+        <t t-call="web.external_layout">
+            <t t-set="currency" t-value="o.currency_id"/>
+            <t t-set="money" t-value="{'widget': 'monetary', 'display_currency': currency}"/>
+            <div class="page">
+                <div class="row mb-4">
+                    <div class="col-6">
+                        <div class="text-muted small">Payable to</div>
+                        <div t-field="o.owner_id"
+                             t-options='{"widget": "contact", "fields": ["name", "address", "email", "phone"], "no_marker": True}'/>
+                    </div>
+                    <div class="col-6 text-end">
+                        <h2 class="mb-1">Owner Invoice</h2>
+                        <div><strong t-field="o.name"/></div>
+                        <div>Date: <span t-field="o.invoice_date"/></div>
+                        <div>Period: <span t-field="o.date_from"/> - <span t-field="o.date_to"/></div>
+                        <div t-if="o.state == 'paid'" class="text-success fw-bold">PAID</div>
+                    </div>
+                </div>
+
+                <table class="table table-sm o_main_table">
+                    <thead>
+                        <tr>
+                            <th class="text-start">Reference</th>
+                            <th class="text-start">Guest</th>
+                            <th class="text-start">Property</th>
+                            <th class="text-start">Stay</th>
+                            <th class="text-end">Nights</th>
+                            <th class="text-end">Booking Value</th>
+                            <th class="text-end">Commission</th>
+                            <th class="text-end">Owner Payout</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr t-foreach="o.line_ids" t-as="line">
+                            <td><span t-out="line.reservation_id.name or ''"/></td>
+                            <td><span t-field="line.guest_name"/></td>
+                            <td><span t-field="line.property_id.name"/></td>
+                            <td><span t-field="line.check_in"/> - <span t-field="line.check_out"/></td>
+                            <td class="text-end"><span t-field="line.nights"/></td>
+                            <td class="text-end"><span t-out="line.total_amount" t-options="money"/></td>
+                            <td class="text-end">
+                                <span t-out="line.commission_amount" t-options="money"/>
+                                <span class="text-muted small">(<span t-out="'%g' % line.commission_pct"/>%)</span>
+                            </td>
+                            <td class="text-end"><span t-out="line.owner_payout" t-options="money"/></td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div class="row justify-content-end">
+                    <div class="col-5">
+                        <table class="table table-sm">
+                            <tr>
+                                <td>Bookings total</td>
+                                <td class="text-end"><span t-out="o.gross" t-options="money"/></td>
+                            </tr>
+                            <tr>
+                                <td>Management commission</td>
+                                <td class="text-end">- <span t-out="o.commission" t-options="money"/></td>
+                            </tr>
+                            <tr class="fw-bold border-top border-dark">
+                                <td>Amount due to owner</td>
+                                <td class="text-end"><span t-out="o.net_payout" t-options="money"/></td>
+                            </tr>
+                        </table>
+                    </div>
+                </div>
+
+                <p t-if="o.notes" class="mt-4" t-field="o.notes"/>
+            </div>
+        </t>
+    </template>
+
+    <template id="report_owner_invoice">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <t t-call="sukoon_pms.report_owner_invoice_document"/>
+            </t>
+        </t>
+    </template>
+</odoo>
