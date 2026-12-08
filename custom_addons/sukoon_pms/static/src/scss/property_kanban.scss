@@ -1,7 +1,54 @@
-// Property cards: the same brass top edge as the dashboard tiles.
-.o_sukoon_property_kanban .o_kanban_record:not(.o_kanban_ghost) {
-    border-top: 3px solid #B4914F;
-    border-radius: 10px;
+// Property cards: cover photo on top and the same brass top edge as the
+// dashboard tiles.
+$sukoon-brass: #B4914F;
+$sukoon-brass-deep: #7C5E28;
+$sukoon-paper: #F3EEE4;
 
-    .o_sukoon_rate .o_field_widget { color: #7C5E28; }
+.o_sukoon_property_kanban .o_kanban_record:not(.o_kanban_ghost) {
+    border-top: 3px solid $sukoon-brass;
+    border-radius: 10px;
+    overflow: hidden;
+
+    .o_sukoon_rate .o_field_widget { color: $sukoon-brass-deep; }
+
+    .o_sukoon_cover {
+        display: block;
+        width: 100%;
+        height: 170px;
+        flex-shrink: 0;   // the card is a flex column; keep the full height
+        margin: 0;
+
+        // The image widget wraps the <img> in a couple of divs.
+        > div, img {
+            width: 100%;
+            height: 100%;
+        }
+
+        img, .o_sukoon_cover_img {
+            object-fit: cover;
+            max-width: none;
+            max-height: none;
+        }
+    }
+
+    .o_sukoon_cover_empty {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background-color: $sukoon-paper;
+        color: rgba($sukoon-brass, .55);
+        font-size: 48px;
+    }
+}
+
+// Property form: a larger photo than the usual small avatar.
+.o_sukoon_property_photo {
+    margin-left: 16px;
+
+    img {
+        max-width: 240px;
+        max-height: 160px;
+        border-radius: 8px;
+        object-fit: cover;
+    }
 }

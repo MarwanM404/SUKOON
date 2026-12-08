@@ -26,10 +26,16 @@
                 <field name="active"/>
                 <field name="currency_id"/>
                 <templates>
-                    <t t-name="card">
+                    <t t-name="card" class="p-0">
                         <widget name="web_ribbon" title="Inactive" bg_color="text-bg-secondary"
                                 invisible="active"/>
-                        <main>
+                        <!-- Cover photo, or a placeholder until one is uploaded. -->
+                        <field name="image_512" widget="image" class="o_sukoon_cover"
+                               invisible="not image_128" options="{'img_class': 'o_sukoon_cover_img'}"/>
+                        <div t-if="!record.image_128.raw_value" class="o_sukoon_cover o_sukoon_cover_empty">
+                            <i class="fa fa-home" title="No photo yet"/>
+                        </div>
+                        <main class="px-3 pt-2">
                             <field name="name" class="fw-bold fs-5"/>
                             <div class="text-muted small" t-if="record.address.raw_value">
                                 <i class="fa fa-map-marker me-1" title="Address"/>
@@ -49,7 +55,7 @@
                                 <field name="owner_id"/>
                             </div>
                         </main>
-                        <footer class="pt-2 border-top">
+                        <footer class="mx-3 mb-2 pt-2 border-top">
                             <div class="o_sukoon_rate">
                                 <field name="nightly_rate" widget="monetary" class="fw-bold"/>
                                 <span class="text-muted small"> / night</span>
@@ -82,6 +88,8 @@
                     </div>
                     <widget name="web_ribbon" title="Inactive" bg_color="text-bg-secondary"
                             invisible="active"/>
+                    <field name="image_1920" widget="image" class="float-end o_sukoon_property_photo"
+                           options="{'preview_image': 'image_512'}"/>
                     <div class="oe_title">
                         <label for="name"/>
                         <h1><field name="name" placeholder="e.g. Sunset Villa"/></h1>

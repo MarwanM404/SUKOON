@@ -1,6 +1,9 @@
+import base64
+import io
 from datetime import date
 
 from freezegun import freeze_time
+from PIL import Image
 
 from odoo.exceptions import UserError, ValidationError
 from odoo.tests import TransactionCase, tagged
@@ -186,6 +189,15 @@ class TestSukoon(TransactionCase):
         self.assertEqual(picky.action_id.id, chosen.id, 'A chosen home action is never overwritten')
 
         self.assertEqual(self.env.ref("base.user_admin").action_id.id, dashboard.id)
+
+    def test_property_photo(self):
+        buf = io.BytesIO()
+        Image.new('RGB', (1600, 900), (180, 145, 79)).save(buf, format='JPEG')
+        self.prop.image_1920 = base64.b64encode(buf.getvalue())
+        self.assertTrue(self.prop.image_512, 'Card-size copy is generated')
+        self.assertTrue(self.prop.image_128)
+        self.prop.image_1920 = False
+        self.assertFalse(self.prop.image_512)
 
     def test_counts_on_property_and_owner(self):
         self._res(date(2026, 9, 1), date(2026, 9, 3))

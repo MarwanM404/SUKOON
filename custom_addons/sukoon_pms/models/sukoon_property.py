@@ -6,7 +6,9 @@ class SukoonProperty(models.Model):
     """A rental unit managed on behalf of its owner."""
     _name = 'sukoon.property'
     _description = 'Property'
-    _inherit = ['mail.thread', 'mail.activity.mixin']
+    # image.mixin adds image_1920 (the upload) plus resized copies
+    # (image_1024 ... image_128) used for cards and thumbnails.
+    _inherit = ['mail.thread', 'mail.activity.mixin', 'image.mixin']
     _order = 'name'
 
     name = fields.Char(string='Property Name', required=True, tracking=True)
