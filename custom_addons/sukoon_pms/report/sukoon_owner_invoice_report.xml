@@ -15,66 +15,66 @@
         <t t-call="web.external_layout">
             <t t-set="currency" t-value="o.currency_id"/>
             <t t-set="money" t-value="{'widget': 'monetary', 'display_currency': currency}"/>
-            <div class="page">
+            <div class="page o_sukoon_invoice">
                 <div class="row mb-4">
                     <div class="col-6">
-                        <div class="text-muted small">Payable to</div>
+                        <div class="o_sukoon_muted small">Payable to</div>
                         <div t-field="o.owner_id"
                              t-options='{"widget": "contact", "fields": ["name", "address", "email", "phone"], "no_marker": True}'/>
                     </div>
                     <div class="col-6 text-end">
-                        <h2 class="mb-1">Owner Invoice</h2>
+                        <h2 class="o_sukoon_title">Owner Invoice</h2>
                         <div><strong t-field="o.name"/></div>
                         <div>Date: <span t-field="o.invoice_date"/></div>
                         <div>Period: <span t-field="o.date_from"/> - <span t-field="o.date_to"/></div>
-                        <div t-if="o.state == 'paid'" class="text-success fw-bold">PAID</div>
+                        <div t-if="o.state == 'paid'" class="o_sukoon_paid">PAID</div>
                     </div>
                 </div>
 
-                <table class="table table-sm o_main_table">
+                <table class="o_sukoon_lines o_ignore_layout_styling">
                     <thead>
                         <tr>
                             <th class="text-start">Reference</th>
                             <th class="text-start">Guest</th>
                             <th class="text-start">Property</th>
                             <th class="text-start">Stay</th>
-                            <th class="text-end">Nights</th>
-                            <th class="text-end">Booking Value</th>
-                            <th class="text-end">Commission</th>
-                            <th class="text-end">Owner Payout</th>
+                            <th class="o_sukoon_num">Nights</th>
+                            <th class="o_sukoon_num">Booking Value</th>
+                            <th class="o_sukoon_num">Commission</th>
+                            <th class="o_sukoon_num">Owner Payout</th>
                         </tr>
                     </thead>
                     <tbody>
                         <tr t-foreach="o.line_ids" t-as="line">
-                            <td><span t-out="line.reservation_id.name or ''"/></td>
+                            <td class="o_sukoon_nowrap"><span t-out="line.reservation_id.name or ''"/></td>
                             <td><span t-field="line.guest_name"/></td>
-                            <td><span t-field="line.property_id.name"/></td>
-                            <td><span t-field="line.check_in"/> - <span t-field="line.check_out"/></td>
-                            <td class="text-end"><span t-field="line.nights"/></td>
-                            <td class="text-end"><span t-out="line.total_amount" t-options="money"/></td>
-                            <td class="text-end">
+                            <td class="o_sukoon_nowrap"><span t-field="line.property_id.name"/></td>
+                            <td class="o_sukoon_nowrap"><span t-field="line.check_in"/> - <span t-field="line.check_out"/></td>
+                            <td class="o_sukoon_num"><span t-field="line.nights"/></td>
+                            <td class="o_sukoon_num"><span t-out="line.total_amount" t-options="money"/></td>
+                            <td class="o_sukoon_num">
                                 <span t-out="line.commission_amount" t-options="money"/>
-                                <span class="text-muted small">(<span t-out="'%g' % line.commission_pct"/>%)</span>
+                                <span class="o_sukoon_muted small">(<span t-out="'%g' % line.commission_pct"/>%)</span>
                             </td>
-                            <td class="text-end"><span t-out="line.owner_payout" t-options="money"/></td>
+                            <td class="o_sukoon_num"><span t-out="line.owner_payout" t-options="money"/></td>
                         </tr>
                     </tbody>
                 </table>
 
                 <div class="row justify-content-end">
                     <div class="col-5">
-                        <table class="table table-sm">
+                        <table class="o_sukoon_totals o_ignore_layout_styling">
                             <tr>
                                 <td>Bookings total</td>
-                                <td class="text-end"><span t-out="o.gross" t-options="money"/></td>
+                                <td><span t-out="o.gross" t-options="money"/></td>
                             </tr>
                             <tr>
                                 <td>Management commission</td>
-                                <td class="text-end">- <span t-out="o.commission" t-options="money"/></td>
+                                <td>- <span t-out="o.commission" t-options="money"/></td>
                             </tr>
-                            <tr class="fw-bold border-top border-dark">
+                            <tr class="o_sukoon_due">
                                 <td>Amount due to owner</td>
-                                <td class="text-end"><span t-out="o.net_payout" t-options="money"/></td>
+                                <td><span t-out="o.net_payout" t-options="money"/></td>
                             </tr>
                         </table>
                     </div>

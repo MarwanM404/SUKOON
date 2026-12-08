@@ -50,6 +50,10 @@ short-term rental units on behalf of their owners.
             'sukoon_pms/static/src/dashboard/**/*',
             'sukoon_pms/static/src/scss/property_kanban.scss',
         ],
+        # Owner invoice PDF.
+        'web.report_assets_common': [
+            'sukoon_pms/static/src/scss/report_owner_invoice.scss',
+        ],
         # Login / sign-up / reset-password pages.
         'web.assets_frontend': [
             'sukoon_pms/static/src/scss/login.scss',

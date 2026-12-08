@@ -1,0 +1,80 @@
+// Owner invoice PDF: Sukoon colours and roomier table cells.
+// Kept to plain CSS that wkhtmltopdf's older browser engine renders reliably.
+
+$sukoon-walnut: #3E2C1C;
+$sukoon-brass: #B4914F;
+$sukoon-brass-deep: #7C5E28;
+$sukoon-paper: #FAF7F1;
+$sukoon-line: #E8E1D4;
+
+// A bigger company logo in the report header (all Sukoon PDFs).
+.o_company_logo_small {
+    max-height: 6rem;
+    max-width: 14rem;
+}
+
+.o_sukoon_invoice {
+    .o_sukoon_title {
+        color: $sukoon-walnut;
+        margin-bottom: 4px;
+    }
+
+    .o_sukoon_muted { color: #8a7f70; }
+
+    table.o_sukoon_lines,
+    table.o_sukoon_totals {
+        width: 100%;
+        border-collapse: collapse;
+        border: none !important;
+        font-size: 0.82rem;
+
+        tr { border: none !important; }
+
+        th, td {
+            padding: 6px 8px;
+            border-top: 0 !important;
+            border-left: 0 !important;
+            border-right: 0 !important;
+            vertical-align: middle;
+        }
+        th { border-bottom: 0 !important; }
+    }
+
+    table.o_sukoon_lines {
+        margin-bottom: 18px;
+
+        thead th {
+            background-color: $sukoon-walnut;
+            color: #fff;
+            font-weight: 600;
+        }
+
+        tbody td { border-bottom: 1px solid $sukoon-line; }
+        tbody tr:nth-child(even) td { background-color: $sukoon-paper; }
+
+        .o_sukoon_num { text-align: right; white-space: nowrap; }
+        .o_sukoon_nowrap { white-space: nowrap; }
+    }
+
+    table.o_sukoon_totals {
+        td { border-bottom: 1px solid $sukoon-line; }
+        td + td { text-align: right; white-space: nowrap; }
+
+        tr.o_sukoon_due td {
+            background-color: $sukoon-walnut;
+            color: #fff;
+            font-weight: 700;
+            border-bottom: none;
+        }
+    }
+
+    .o_sukoon_paid {
+        display: inline-block;
+        margin-top: 6px;
+        padding: 2px 10px;
+        border: 2px solid #2e7d32;
+        color: #2e7d32;
+        font-weight: 700;
+        letter-spacing: .08em;
+    }
+}
